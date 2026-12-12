@@ -502,3 +502,238 @@ footer.site-footer .footer-bottom p {
     width: 18px;
     height: 18px;
 }
+
+
+/* ==========================================================================
+   9. 手機版字體大小調整工具（標準 100% / 大 115% / 特大 130%）
+   ========================================================================== */
+:root {
+    --m-scale: 1;
+}
+
+html.mobile-font-lg {
+    --m-scale: 1.15;
+}
+
+html.mobile-font-xl {
+    --m-scale: 1.3;
+}
+
+header.site-header .mobile-font-tool {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(3, 34px);
+    align-items: center;
+    margin-left: auto;
+    padding: 3px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 999px;
+    gap: 0;
+    flex-shrink: 0;
+}
+
+header.site-header .mobile-font-tool::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 34px;
+    height: 28px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(36, 50, 84, 0.16);
+    z-index: 0;
+    transform: translateX(0);
+    transition: transform 0.28s cubic-bezier(0.34, 1.3, 0.64, 1);
+    pointer-events: none;
+}
+
+html.mobile-font-lg header.site-header .mobile-font-tool::before {
+    transform: translateX(100%);
+}
+
+html.mobile-font-xl header.site-header .mobile-font-tool::before {
+    transform: translateX(200%);
+}
+
+header.site-header .menu-toggle {
+    margin-left: 0;
+}
+
+header.site-header .mobile-font-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.24s ease;
+}
+
+header.site-header .mobile-font-btn.active {
+    background-color: transparent;
+    color: #243254;
+    font-weight: 700;
+}
+
+/* --- 依 --m-scale 等比縮放手機版內文、標題與按鈕字級 --- */
+html.mobile-font-lg #home .hero-eyebrow,
+html.mobile-font-xl #home .hero-eyebrow,
+html.mobile-font-lg #products .products-eyebrow,
+html.mobile-font-xl #products .products-eyebrow,
+html.mobile-font-lg #about .about-eyebrow,
+html.mobile-font-xl #about .about-eyebrow,
+html.mobile-font-lg #branches .branches-eyebrow,
+html.mobile-font-xl #branches .branches-eyebrow,
+html.mobile-font-lg #credit .credit-eyebrow,
+html.mobile-font-xl #credit .credit-eyebrow {
+    font-size: calc(14.5px * var(--m-scale));
+}
+
+html.mobile-font-lg #home .hero h1,
+html.mobile-font-xl #home .hero h1 {
+    font-size: calc(26px * var(--m-scale));
+}
+
+html.mobile-font-lg #products .products-title,
+html.mobile-font-xl #products .products-title,
+html.mobile-font-lg #about .about-title,
+html.mobile-font-xl #about .about-title,
+html.mobile-font-lg #branches .branches-title,
+html.mobile-font-xl #branches .branches-title,
+html.mobile-font-lg #credit .credit-title,
+html.mobile-font-xl #credit .credit-title {
+    font-size: calc(25px * var(--m-scale));
+}
+
+html.mobile-font-lg #home .trust-heading,
+html.mobile-font-xl #home .trust-heading,
+html.mobile-font-lg footer.site-footer .footer-cta-card h2,
+html.mobile-font-xl footer.site-footer .footer-cta-card h2 {
+    font-size: calc(22px * var(--m-scale));
+}
+
+html.mobile-font-lg #products .feature-card h3,
+html.mobile-font-xl #products .feature-card h3,
+html.mobile-font-lg #about .about-item-body h3,
+html.mobile-font-xl #about .about-item-body h3,
+html.mobile-font-lg #credit .credit-fb-info h3,
+html.mobile-font-xl #credit .credit-fb-info h3 {
+    font-size: calc(20px * var(--m-scale));
+}
+
+html.mobile-font-lg #home .hero .hero-desc,
+html.mobile-font-xl #home .hero .hero-desc,
+html.mobile-font-lg #home .trust-description,
+html.mobile-font-xl #home .trust-description,
+html.mobile-font-lg #products .products-intro,
+html.mobile-font-xl #products .products-intro,
+html.mobile-font-lg #products .feature-card p,
+html.mobile-font-xl #products .feature-card p,
+html.mobile-font-lg #about .about-item-body p,
+html.mobile-font-xl #about .about-item-body p,
+html.mobile-font-lg #about .about-visual-caption,
+html.mobile-font-xl #about .about-visual-caption,
+html.mobile-font-lg #branches .branches-intro,
+html.mobile-font-xl #branches .branches-intro,
+html.mobile-font-lg #credit .credit-intro,
+html.mobile-font-xl #credit .credit-intro,
+html.mobile-font-lg #credit .credit-fb-info p,
+html.mobile-font-xl #credit .credit-fb-info p,
+html.mobile-font-lg footer.site-footer .footer-cta-desc,
+html.mobile-font-xl footer.site-footer .footer-cta-desc,
+html.mobile-font-lg #gov-verify-modal .gov-modal-desc,
+html.mobile-font-xl #gov-verify-modal .gov-modal-desc {
+    font-size: calc(15.5px * var(--m-scale));
+    line-height: 1.65;
+}
+
+html.mobile-font-lg #home .hero-btn-primary,
+html.mobile-font-xl #home .hero-btn-primary,
+html.mobile-font-lg #home .hero-btn-secondary,
+html.mobile-font-xl #home .hero-btn-secondary,
+html.mobile-font-lg #home .trust-badge-text strong,
+html.mobile-font-xl #home .trust-badge-text strong,
+html.mobile-font-lg #products .product-card-link,
+html.mobile-font-xl #products .product-card-link,
+html.mobile-font-lg #credit .credit-fb-btn,
+html.mobile-font-xl #credit .credit-fb-btn {
+    font-size: calc(16px * var(--m-scale));
+}
+
+html.mobile-font-lg #home .trust-badge-text span,
+html.mobile-font-xl #home .trust-badge-text span,
+html.mobile-font-lg footer.site-footer .footer-bottom p,
+html.mobile-font-xl footer.site-footer .footer-bottom p {
+    font-size: calc(15px * var(--m-scale));
+}
+
+html.mobile-font-lg footer.site-footer .footer-btn-primary,
+html.mobile-font-xl footer.site-footer .footer-btn-primary,
+html.mobile-font-lg footer.site-footer .footer-btn-secondary,
+html.mobile-font-xl footer.site-footer .footer-btn-secondary {
+    font-size: calc(13.5px * var(--m-scale));
+}
+
+/* 分店卡片：大字體同步放大，特大字體自動切單欄避免半寬擠壓 */
+html.mobile-font-lg #branches .branch-region-tag {
+    font-size: 12.5px;
+}
+
+html.mobile-font-lg #branches .branch-card h3 {
+    font-size: 16.5px;
+}
+
+html.mobile-font-lg #branches .branch-address {
+    font-size: 13.5px;
+}
+
+html.mobile-font-lg #branches .branch-btn {
+    font-size: 13.5px;
+}
+
+html.mobile-font-xl #branches .branches-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+html.mobile-font-xl #branches .branch-card {
+    padding: 18px 16px;
+}
+
+html.mobile-font-xl #branches .branch-region-tag {
+    font-size: 14px;
+    padding: 3px 10px;
+}
+
+html.mobile-font-xl #branches .branch-card h3 {
+    font-size: 21px;
+}
+
+html.mobile-font-xl #branches .branch-address {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+html.mobile-font-xl #branches .branch-btn {
+    min-height: 46px;
+    font-size: 17px;
+}
+
+html.mobile-font-lg .mobile-sticky-btn,
+html.mobile-font-xl .mobile-sticky-btn {
+    font-size: calc(16px * var(--m-scale));
+}
