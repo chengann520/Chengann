@@ -64,9 +64,25 @@ const branches = [
 ];
 
 // 渲染分店資訊（支援縣市篩選，完整保留 7 間分店資料與連結）
+// 分店資訊篩選（優先直接控制靜態 HTML 分店卡片顯示／隱藏，兼顧無 JS 爬蟲與即時篩選）
 function renderBranches(region = 'all') {
     const container = document.getElementById('branches-container');
     if (!container) return;
+
+    const existingCards = container.querySelectorAll('.branch-card');
+    if (existingCards.length > 0) {
+        existingCards.forEach(card => {
+            const cardRegion = card.getAttribute('data-region') || '';
+            const shouldShow = region === 'all' || cardRegion === region;
+            card.hidden = !shouldShow;
+            card.style.display = shouldShow ? '' : 'none';
+            if (shouldShow) {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }
+        });
+        return;
+    }
 
     const filteredBranches = region === 'all'
         ? branches
