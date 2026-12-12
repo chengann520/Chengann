@@ -63,7 +63,6 @@ const branches = [
     }
 ];
 
-// 渲染分店資訊（支援縣市篩選，完整保留 7 間分店資料與連結）
 // 分店資訊篩選（優先直接控制靜態 HTML 分店卡片顯示／隱藏，兼顧無 JS 爬蟲與即時篩選）
 function renderBranches(region = 'all') {
     const container = document.getElementById('branches-container');
@@ -167,6 +166,11 @@ function showPage(pageId) {
 
     // 更新導航狀態
     updateNavigation(pageId);
+
+    // 切換至客戶評價頁時立即重算 Facebook 嵌入寬度，避免手機右側切邊
+    if (pageId === 'credit' && typeof syncFacebookEmbedWidth === 'function') {
+        window.requestAnimationFrame(syncFacebookEmbedWidth);
+    }
 
     // 關閉移動端菜單
     closeMenu();
@@ -595,9 +599,10 @@ document.addEventListener('DOMContentLoaded', function () {
             window.requestAnimationFrame(function () {
                 const header = document.querySelector('header');
                 const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const scrollThreshold = window.innerWidth <= 768 ? 10 : 50;
 
                 if (header) {
-                    header.classList.toggle('is-scrolled', scrollTop > 50);
+                    header.classList.toggle('is-scrolled', scrollTop > scrollThreshold);
                 }
                 scrollTicking = false;
             });
@@ -816,5 +821,104 @@ document.addEventListener('DOMContentLoaded', function () {
         if (event.key === 'Escape' && modal.classList.contains('show')) {
             closeGovVerifyModal();
         }
+    });
+});
+
+// ==========================================================================
+// 動態重算嵌入式 Facebook 粉專 iframe 寬度（根治手機版右側切邊）
+// ==========================================================================
+function syncFacebookEmbedWidth() {
+    const iframe = document.querySelector('#credit .facebook-iframe');
+    if (!iframe || !iframe.parentElement) return;
+
+    const parentWidth = iframe.parentElement.clientWidth;
+    if (!parentWidth || parentWidth <= 0) return;
+
+    const containerWidth = Math.min(500, Math.max(180, Math.floor(parentWidth)));
+    const currentWidthAttr = parseInt(iframe.getAttribute('width') || '0', 10);
+
+    iframe.setAttribute('width', String(containerWidth));
+    iframe.style.width = `${containerWidth}px`;
+
+    try {
+        const currentSrc = iframe.getAttribute('src') || '';
+        if (!currentSrc) return;
+        const url = new URL(currentSrc);
+        const paramWidth = parseInt(url.searchParams.get('width') || '0', 10);
+        if (paramWidth !== containerWidth || currentWidthAttr !== containerWidth) {
+            url.searchParams.set('width', String(containerWidth));
+            const nextSrc = url.toString();
+            if (nextSrc !== currentSrc) {
+                iframe.setAttribute('src', nextSrc);
+            }
+        }
+    } catch (err) {
+        // 若 URL 解析失敗，至少保留寬度屬性與樣式同步
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    syncFacebookEmbedWidth();
+
+    let fbResizeTimer = null;
+    function scheduleFacebookResize(delay) {
+        if (fbResizeTimer) clearTimeout(fbResizeTimer);
+        fbResizeTimer = setTimeout(syncFacebookEmbedWidth, delay);
+    }
+
+    window.addEventListener('orientationchange', function () {
+        scheduleFacebookResize(200);
+    });
+
+    window.addEventListener('resize', function () {
+        scheduleFacebookResize(220);
+    });
+});
+
+
+// ==========================================================================
+// 手機版字體大小調整工具（標準 / 大 / 特大，記憶於 localStorage）
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', function () {
+    const fontBtns = document.querySelectorAll('.mobile-font-btn');
+    if (!fontBtns.length) return;
+
+    const STORAGE_KEY = 'chengann_mobile_font_v2';
+    const root = document.documentElement;
+
+    function applyMobileFontSize(size) {
+        const validSize = (size === 'md' || size === 'xl') ? size : 'lg';
+        root.classList.remove('mobile-font-lg', 'mobile-font-xl');
+        if (validSize === 'lg') {
+            root.classList.add('mobile-font-lg');
+        } else if (validSize === 'xl') {
+            root.classList.add('mobile-font-xl');
+        }
+
+        fontBtns.forEach(btn => {
+            const isActive = btn.getAttribute('data-font-size') === validSize;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', String(isActive));
+        });
+
+        try {
+            localStorage.setItem(STORAGE_KEY, validSize);
+        } catch (err) {
+            // 隱私瀏覽模式無法寫入 localStorage 時忽略
+        }
+    }
+
+    let savedSize = 'lg';
+    try {
+        savedSize = localStorage.getItem(STORAGE_KEY) || 'lg';
+    } catch (err) {
+        savedSize = 'lg';
+    }
+    applyMobileFontSize(savedSize);
+
+    fontBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            applyMobileFontSize(this.getAttribute('data-font-size'));
+        });
     });
 });
