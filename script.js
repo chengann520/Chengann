@@ -1,32 +1,37 @@
 // 分店資料
 const branches = [
     {
-        name: "三重總店 - 新北市",
-        address: "新北市三重區成功路41巷29號1樓",
+        name: "大安店 - 台北市",
+        address: "台北市大安區仁愛路三段26號",
         phone: "0906-828-969",
         hours: "週一至週五：09:00-18:00",
         weekend: "週末：接受電話諮詢",
-        govLink: "https://newrepat.sfaa.gov.tw/home/pavs/vendor/detail/4bc1e2b4925683da01928f33b742721d"
+        ltcLink: "https://dosw.gov.taipei/News_Content.aspx?n=6854E6E5034F6BCD&sms=5020D35947A0ED8D&s=ADBB7FB587D24023",
+        disabilityLink: "https://dosw.gov.taipei/News_Content.aspx?n=4D051AF0E1FF3B72&sms=BE9D598A6E448581&s=FF1D7920BA57FDB2",
+        govLink: "https://dosw.gov.taipei/News_Content.aspx?n=6854E6E5034F6BCD&sms=5020D35947A0ED8D&s=ADBB7FB587D24023"
     },
     {
         name: "萬華店 - 台北市",
-        address: "台北市萬華區漢口街2段56號6樓之2",
+        address: "台北市萬華區漢口街2段56號",
         phone: "0906-828-969",
         hours: "週一至週五：09:00-18:00",
         weekend: "週末：接受電話諮詢",
-        govLink: "https://newrepat.sfaa.gov.tw/home/pavs/vendor/detail/4bc1e2b4925683da01928f18485b6b3c"
+        ltcLink: "https://dosw.gov.taipei/News_Content.aspx?n=6854E6E5034F6BCD&sms=5020D35947A0ED8D&s=9CDEB92224793490",
+        disabilityLink: "https://dosw.gov.taipei/News_Content.aspx?n=4D051AF0E1FF3B72&sms=BE9D598A6E448581&s=D36F2EB36E77A1BB",
+        govLink: "https://dosw.gov.taipei/News_Content.aspx?n=6854E6E5034F6BCD&sms=5020D35947A0ED8D&s=9CDEB92224793490"
     },
     {
-        name: "大安店 - 台北市",
-        address: "台北市大安區仁愛路三段26號5樓",
+        name: "三重總店 - 新北市",
+        address: "新北市三重區成功路41巷29號",
         phone: "0906-828-969",
         hours: "週一至週五：09:00-18:00",
         weekend: "週末：接受電話諮詢",
-        govLink: "https://newrepat.sfaa.gov.tw/home/pavs/vendor/detail/4bc1e2b4932907af01966193c90c0e46"
+        ltcLink: "https://dosw.gov.taipei/News_Content.aspx?n=6854E6E5034F6BCD&sms=5020D35947A0ED8D&s=469758A371F77065",
+        govLink: "https://dosw.gov.taipei/News_Content.aspx?n=6854E6E5034F6BCD&sms=5020D35947A0ED8D&s=469758A371F77065"
     },
     {
         name: "板橋店 - 新北市",
-        address: "新北市板橋區三民路2段23號14樓",
+        address: "新北市板橋區三民路2段23號",
         phone: "0906-828-969",
         hours: "週一至週五：09:00-18:00",
         weekend: "週末：接受電話諮詢",
@@ -34,7 +39,7 @@ const branches = [
     },
     {
         name: "中和店 - 新北市",
-        address: "新北市中和區中原二街28號18樓",
+        address: "新北市中和區中原二街28號",
         phone: "0906-828-969",
         hours: "週一至週五：09:00-18:00",
         weekend: "週末：接受電話諮詢",
@@ -42,7 +47,7 @@ const branches = [
     },
     {
         name: "新店店 - 新北市",
-        address: "新北市新店區安興路127之3號1樓",
+        address: "新北市新店區安興路127之3號",
         phone: "0906-828-969",
         hours: "週一至週五：09:00-18:00",
         weekend: "週末：接受電話諮詢",
@@ -50,7 +55,7 @@ const branches = [
     },
     {
         name: "新莊店 - 新北市",
-        address: "新北市新莊區富貴路492號6樓",
+        address: "新北市新莊區富貴路492號",
         phone: "0906-828-969",
         hours: "週一至週五：09:00-18:00",
         weekend: "週末：接受電話諮詢",
@@ -58,27 +63,72 @@ const branches = [
     }
 ];
 
-// 渲染分店資訊
-function renderBranches() {
+// 渲染分店資訊（支援縣市篩選，完整保留 7 間分店資料與連結）
+function renderBranches(region = 'all') {
     const container = document.getElementById('branches-container');
     if (!container) return;
 
-    container.innerHTML = branches.map(branch => `
-        <div class="branch-card">
-            <h3>${branch.name}</h3>
-            <div class="branch-info">
-                <p><strong>📍 地址：</strong>${branch.address}</p>
-                <p><strong>📞 客服電話：</strong>${branch.phone}</p>
-                <p><strong>🕒 營業時間：</strong></p>
-                <p>${branch.hours}</p>
-                <p>${branch.weekend}</p>
-                <div class="branch-buttons">
-                    <a href="tel:${branch.phone.replace(/-/g, '')}" class="contact-btn">📞 立即撥打</a>
-                    <a href="${branch.govLink}" target="_blank" class="contact-btn">🏛️ 政府登記</a>
-                </div>
+    const filteredBranches = region === 'all'
+        ? branches
+        : branches.filter(branch => branch.address.startsWith(region) || branch.name.includes(region));
+
+    container.innerHTML = filteredBranches.map(branch => {
+        const city = branch.address.startsWith('台北市') ? '台北市' : '新北市';
+        const telHref = `tel:${branch.phone.replace(/-/g, '')}`;
+        const hasDualGov = Boolean(branch.ltcLink && branch.disabilityLink);
+        let govButtonsHtml = '';
+
+        if (hasDualGov) {
+            govButtonsHtml = `
+                <a href="${branch.ltcLink}" target="_blank" rel="noopener noreferrer" class="branch-btn branch-btn-gov">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    <span>長照輔具特約</span>
+                </a>
+                <a href="${branch.disabilityLink}" target="_blank" rel="noopener noreferrer" class="branch-btn branch-btn-gov">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    <span>身障輔具特約</span>
+                </a>
+            `;
+        } else if (branch.ltcLink) {
+            govButtonsHtml = `
+                <a href="${branch.ltcLink}" target="_blank" rel="noopener noreferrer" class="branch-btn branch-btn-gov">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    <span>長照輔具特約</span>
+                </a>
+            `;
+        } else {
+            govButtonsHtml = `
+                <a href="https://script.google.com/macros/s/AKfycbwv4YNNIMU_9Ch-h_VXpYQruBQfZbvKO_XoQGFj9us-mY2RVETAu1gnHjZcXKcfWnow/exec" target="_blank" rel="noopener noreferrer" class="branch-btn branch-btn-gov" data-gov-verify="true">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    <span>政府特約查詢</span>
+                </a>
+            `;
+        }
+
+        return `
+        <div class="branch-card" data-region="${city}">
+            <div class="branch-card-top">
+                <span class="branch-region-tag">${city}</span>
+                <h3>${branch.name}</h3>
+            </div>
+            <p class="branch-address">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <span>${branch.address}</span>
+            </p>
+            <div class="branch-actions${hasDualGov ? ' has-dual-gov' : ''}">
+                <a href="${telHref}" class="branch-btn branch-btn-map">
+                    <i data-lucide="phone" aria-hidden="true"></i>
+                    <span>客服電話</span>
+                </a>
+                ${govButtonsHtml}
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
+
+    if (typeof renderLucideIcons === 'function') {
+        renderLucideIcons();
+    }
 }
 
 // 頁面切換功能
@@ -132,17 +182,40 @@ function updateNavigation(activePageId) {
     });
 }
 
+// 初始化 Lucide Icons（供 Header 與 #home 使用）
+function renderLucideIcons() {
+    if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons({
+            attrs: {
+                'stroke-width': 1.85
+            }
+        });
+    }
+}
+
 // 移動端菜單切換
-function toggleMenu() {
+function toggleMenu(event) {
+    if (event && typeof event.stopPropagation === 'function') {
+        event.stopPropagation();
+    }
+
     const navMenu = document.getElementById('nav-menu');
     const menuIcon = document.getElementById('menu-icon');
+    const menuToggle = document.querySelector('.menu-toggle');
 
+    if (!navMenu) return;
     navMenu.classList.toggle('show');
+    const isOpen = navMenu.classList.contains('show');
 
-    if (navMenu.classList.contains('show')) {
-        menuIcon.textContent = '✕';
-    } else {
-        menuIcon.textContent = '☰';
+    if (menuIcon) {
+        menuIcon.innerHTML = isOpen
+            ? '<i data-lucide="x" aria-hidden="true"></i>'
+            : '<i data-lucide="menu" aria-hidden="true"></i>';
+        renderLucideIcons();
+    }
+    if (menuToggle) {
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
     }
 }
 
@@ -150,12 +223,19 @@ function toggleMenu() {
 function closeMenu() {
     const navMenu = document.getElementById('nav-menu');
     const menuIcon = document.getElementById('menu-icon');
+    const menuToggle = document.querySelector('.menu-toggle');
 
-    if (navMenu) {
+    const wasOpen = navMenu && navMenu.classList.contains('show');
+    if (wasOpen) {
         navMenu.classList.remove('show');
     }
-    if (menuIcon) {
-        menuIcon.textContent = '☰';
+    if (wasOpen && menuIcon) {
+        menuIcon.innerHTML = '<i data-lucide="menu" aria-hidden="true"></i>';
+        renderLucideIcons();
+    }
+    if (wasOpen && menuToggle) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', '開啟選單');
     }
 }
 
@@ -447,6 +527,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // 初始化燈箱功能
     initLightbox();
 
+    // 初始化 Lucide 圖示
+    renderLucideIcons();
+
     // 為所有CTA按鈕添加點擊事件
     const ctaButtons = document.querySelectorAll('.cta-button');
     ctaButtons.forEach(button => {
@@ -472,10 +555,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const menuToggle = document.querySelector('.menu-toggle');
         const nav = document.querySelector('nav');
 
-        // 如果點擊的不是菜單相關元素，則關閉菜單
-        if (nav && !nav.contains(event.target) && menuToggle && !menuToggle.contains(event.target)) {
-            closeMenu();
+        if (!navMenu || !navMenu.classList.contains('show')) return;
+        // 如果點擊的元素已被移除（例如剛切換完圖示）或在選單／按鈕內部，則不關閉
+        if (!document.body.contains(event.target)) return;
+        if ((nav && nav.contains(event.target)) || (menuToggle && menuToggle.contains(event.target))) {
+            return;
         }
+        closeMenu();
     });
 
     // 監聽窗口大小變化
@@ -486,7 +572,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // 添加滾動效果
+    // 捲動時切換頁首狀態（不附加厚重陰影）
     let scrollTicking = false;
     window.addEventListener('scroll', function () {
         if (!scrollTicking) {
@@ -494,13 +580,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 const header = document.querySelector('header');
                 const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-                // 向下滾動時添加陰影效果
                 if (header) {
-                    if (scrollTop > 50) {
-                        header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-                    } else {
-                        header.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
-                    }
+                    header.classList.toggle('is-scrolled', scrollTop > 50);
                 }
                 scrollTicking = false;
             });
@@ -555,4 +636,169 @@ document.addEventListener('keydown', function (event) {
     if (event.key === 'Enter' && event.target.tagName === 'BUTTON') {
         event.target.click();
     }
+});
+
+// 分店地區篩選 Tabs 初始化（僅作用於 #branches，不影響其他既有腳本）
+document.addEventListener('DOMContentLoaded', function () {
+    const tabs = document.querySelectorAll('#branches .branch-tab');
+    if (!tabs.length) return;
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+            const region = this.getAttribute('data-region') || 'all';
+            tabs.forEach(btn => {
+                const isActive = btn === this;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
+            });
+            renderBranches(region);
+        });
+    });
+});
+
+// ==========================================================================
+// #branches 政府特約查詢：一鍵複製「城安」＋ 引導彈窗邏輯（獨立模組）
+// ==========================================================================
+async function copyGovKeyword(keyword) {
+    // 優先使用現代 Clipboard API
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+            await navigator.clipboard.writeText(keyword);
+            return true;
+        } catch (err) {
+            // 非 HTTPS 或權限受限時降級至 textarea 備援
+        }
+    }
+
+    // 備援方案：隱藏 textarea + execCommand('copy')
+    try {
+        const textarea = document.createElement('textarea');
+        textarea.value = keyword;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return Boolean(copied);
+    } catch (err) {
+        return false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('gov-verify-modal');
+    if (!modal) return;
+
+    const closeBtn = document.getElementById('gov-modal-close');
+    const statusBadge = document.getElementById('gov-verify-status');
+    const statusIcon = document.getElementById('gov-verify-status-icon');
+    const statusText = document.getElementById('gov-verify-status-text');
+    const recopyBtn = document.getElementById('gov-recopy-btn');
+    const goBtn = document.getElementById('gov-go-btn');
+    const branchesContainer = document.getElementById('branches-container');
+    const GOV_KEYWORD = '城安';
+    let recopyResetTimer = null;
+
+    function updateStatusUI(copied) {
+        if (!statusBadge || !statusText || !statusIcon) return;
+        statusBadge.classList.toggle('is-fallback', !copied);
+        statusText.textContent = copied ? '已自動為您複製關鍵字' : '請點擊下方複製關鍵字';
+        statusIcon.innerHTML = copied
+            ? '<i data-lucide="check" aria-hidden="true"></i>'
+            : '<i data-lucide="info" aria-hidden="true"></i>';
+    }
+
+    function resetRecopyBtn() {
+        if (recopyResetTimer) {
+            clearTimeout(recopyResetTimer);
+            recopyResetTimer = null;
+        }
+        if (recopyBtn) {
+            recopyBtn.classList.remove('is-copied');
+            recopyBtn.innerHTML = '<i data-lucide="copy" aria-hidden="true"></i><span>重新複製</span>';
+        }
+    }
+
+    async function openGovVerifyModal() {
+        resetRecopyBtn();
+        const copied = await copyGovKeyword(GOV_KEYWORD);
+        updateStatusUI(copied);
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (typeof renderLucideIcons === 'function') {
+            renderLucideIcons();
+        }
+    }
+
+    function closeGovVerifyModal() {
+        if (!modal.classList.contains('show')) return;
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        resetRecopyBtn();
+    }
+
+    // 事件委派：確保切換縣市篩選 Tabs 重繪卡片後仍正常觸發
+    if (branchesContainer) {
+        branchesContainer.addEventListener('click', function (event) {
+            const trigger = event.target.closest('[data-gov-verify="true"]');
+            if (!trigger) return;
+            event.preventDefault();
+            openGovVerifyModal();
+        });
+    }
+
+    // 備用「重新複製」按鈕
+    if (recopyBtn) {
+        recopyBtn.addEventListener('click', async function () {
+            const copied = await copyGovKeyword(GOV_KEYWORD);
+            if (copied) {
+                updateStatusUI(true);
+                recopyBtn.classList.add('is-copied');
+                recopyBtn.innerHTML = '<span>已複製</span><i data-lucide="check" aria-hidden="true"></i>';
+                if (typeof renderLucideIcons === 'function') {
+                    renderLucideIcons();
+                }
+                if (recopyResetTimer) clearTimeout(recopyResetTimer);
+                recopyResetTimer = setTimeout(() => {
+                    resetRecopyBtn();
+                    if (typeof renderLucideIcons === 'function') {
+                        renderLucideIcons();
+                    }
+                }, 2200);
+            }
+        });
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeGovVerifyModal);
+    }
+
+    // 點擊遮罩背景關閉
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            closeGovVerifyModal();
+        }
+    });
+
+    // 點擊「立即前往官方查詢頁」另開新分頁並關閉彈窗
+    if (goBtn) {
+        goBtn.addEventListener('click', function () {
+            setTimeout(closeGovVerifyModal, 120);
+        });
+    }
+
+    // 按下 Esc 鍵關閉彈窗
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('show')) {
+            closeGovVerifyModal();
+        }
+    });
 });
