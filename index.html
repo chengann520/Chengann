@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="mobile-font-lg">
 
 <head>
     <meta charset="UTF-8">
@@ -298,7 +298,7 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mobile.css?v=20261212-3" media="(max-width: 768px)">
+    <link rel="stylesheet" href="mobile.css?v=20261212-5" media="(max-width: 768px)">
 </head>
 
 <body>
@@ -320,6 +320,11 @@
                             <img src="https://raw.githubusercontent.com/chengann520/my-images/main/images/19.png"
                                 alt="城安無障礙規劃實業社">
                         </span>
+                    </div>
+                    <div class="mobile-font-tool" role="group" aria-label="調整手機版字體大小">
+                        <button type="button" class="mobile-font-btn" data-font-size="md" aria-pressed="false">小</button>
+                        <button type="button" class="mobile-font-btn active" data-font-size="lg" aria-pressed="true">中</button>
+                        <button type="button" class="mobile-font-btn" data-font-size="xl" aria-pressed="false">大</button>
                     </div>
                     <button class="menu-toggle" onclick="toggleMenu(event)" aria-label="開啟選單" aria-expanded="false">
                         <span id="menu-icon"><i data-lucide="menu" aria-hidden="true"></i></span>
@@ -959,7 +964,7 @@
                     <a href="https://dosw.gov.taipei/News_Content.aspx?n=6854E6E5034F6BCD&sms=5020D35947A0ED8D&s=469758A371F77065"
                         target="_blank" rel="noopener noreferrer" class="footer-btn-secondary">
                         <i data-lucide="shield-check" aria-hidden="true"></i>
-                        <span>衛福部政府特約廠商查詢</span>
+                        <span>政府特約廠商查詢</span>
                     </a>
                 </div>
             </div>
@@ -1017,7 +1022,7 @@
     </div>
 
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="script.js?v=20261212-1"></script>
+    <script src="script.js?v=20261212-3"></script>
 </body>
 
 </html>
