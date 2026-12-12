@@ -6124,3 +6124,15 @@ header.site-header.is-scrolled .top-announcement-bar {
         padding-top: 69px;
     }
 }
+
+
+/* 手機版字體調整工具：電腦版預設隱藏（僅在 mobile.css <= 768px 顯示） */
+.mobile-font-tool {
+    display: none;
+}
+
+
+/* 手機版字體調整工具：電腦版預設隱藏（僅在 mobile.css <= 768px 顯示） */
+.mobile-font-tool {
+    display: none;
+}
