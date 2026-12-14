@@ -429,7 +429,7 @@ header.site-header.is-scrolled .top-announcement-bar {
 
 /* --- 8. 滿版淺色頁尾、3 欄資訊精簡堆疊與手機底部固定聯絡列 --- */
 footer.site-footer {
-    padding: 32px 0 82px;
+    padding: 32px 0 80px;
 }
 
 footer.site-footer .container {
@@ -555,7 +555,7 @@ footer.site-footer .footer-bottom p {
     background-color: rgba(255, 255, 255, 0.84);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 -4px 16px rgba(23, 32, 56, 0.14);
+    box-shadow: 0 -4px 16px rgba(36, 50, 84, 0.12);
     transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
     will-change: transform, opacity;
 }
