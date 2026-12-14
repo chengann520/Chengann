@@ -922,3 +922,43 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+
+// ==========================================================================
+// 手機版底部聯絡列：滑動時自動下滑隱藏，靜止後柔和浮現
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', function () {
+    const stickyBar = document.querySelector('.mobile-sticky-bar');
+    if (!stickyBar) return;
+
+    let scrollStopTimer = null;
+    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+
+    function showStickyBar() {
+        stickyBar.classList.remove('is-scrolling-hidden');
+    }
+
+    function onMobileScroll() {
+        if (window.innerWidth > 768) {
+            showStickyBar();
+            return;
+        }
+
+        const currentY = window.scrollY || window.pageYOffset || 0;
+        if (Math.abs(currentY - lastScrollY) > 2) {
+            stickyBar.classList.add('is-scrolling-hidden');
+        }
+        lastScrollY = currentY;
+
+        if (scrollStopTimer) clearTimeout(scrollStopTimer);
+        scrollStopTimer = setTimeout(showStickyBar, 500);
+    }
+
+    window.addEventListener('scroll', onMobileScroll, { passive: true });
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 768) {
+            if (scrollStopTimer) clearTimeout(scrollStopTimer);
+            showStickyBar();
+        }
+    });
+});
