@@ -427,9 +427,9 @@ header.site-header.is-scrolled .top-announcement-bar {
     border-radius: 0;
 }
 
-/* --- 8. 頁尾與手機底部固定聯絡列（收斂至 50px，保留充足底部空間不遮擋版權） --- */
+/* --- 8. 滿版淺色頁尾、3 欄資訊精簡堆疊與手機底部固定聯絡列 --- */
 footer.site-footer {
-    padding: 32px 0 76px;
+    padding: 32px 0 82px;
 }
 
 footer.site-footer .container {
@@ -437,9 +437,9 @@ footer.site-footer .container {
 }
 
 footer.site-footer .footer-cta-card {
-    padding: 22px 18px;
+    padding: 0 0 24px 0;
     gap: 16px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
 footer.site-footer .footer-cta-card h2 {
@@ -481,16 +481,98 @@ footer.site-footer .footer-btn-secondary .lucide {
     flex-shrink: 0;
 }
 
+footer.site-footer .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 22px;
+}
+
+footer.site-footer .footer-brand-title {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+footer.site-footer .footer-brand-logo,
+footer.site-footer .footer-brand-summary {
+    display: none;
+}
+
+footer.site-footer .footer-info-col h3 {
+    font-size: 16.5px;
+    margin-bottom: 10px;
+}
+
+/* 手機版快速導覽採直式排列 */
+footer.site-footer .footer-nav-list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+footer.site-footer .footer-nav-list a {
+    font-size: 15px;
+}
+
+footer.site-footer .footer-contact-meta {
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+footer.site-footer .footer-contact-meta li {
+    font-size: 15px;
+}
+
+footer.site-footer .footer-contact-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+footer.site-footer .footer-contact-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 14.5px;
+}
+
+footer.site-footer .footer-social-chip {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 14px;
+}
+
 footer.site-footer .footer-bottom {
     padding-top: 16px;
 }
 
 footer.site-footer .footer-bottom p {
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .mobile-sticky-bar {
     height: 50px;
+    background-color: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 -4px 16px rgba(23, 32, 56, 0.14);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+    will-change: transform, opacity;
+}
+
+.mobile-sticky-call {
+    background-color: rgba(239, 235, 248, 0.82);
+}
+
+.mobile-sticky-line {
+    background-color: rgba(145, 120, 194, 0.88);
+}
+
+.mobile-sticky-bar.is-scrolling-hidden {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s ease-in, opacity 0.24s ease-in;
 }
 
 .mobile-sticky-btn {
@@ -676,9 +758,15 @@ html.mobile-font-xl #credit .credit-fb-btn {
 
 html.mobile-font-lg #home .trust-badge-text span,
 html.mobile-font-xl #home .trust-badge-text span,
+html.mobile-font-lg footer.site-footer .footer-brand-summary,
+html.mobile-font-xl footer.site-footer .footer-brand-summary,
+html.mobile-font-lg footer.site-footer .footer-nav-list a,
+html.mobile-font-xl footer.site-footer .footer-nav-list a,
+html.mobile-font-lg footer.site-footer .footer-contact-meta li,
+html.mobile-font-xl footer.site-footer .footer-contact-meta li,
 html.mobile-font-lg footer.site-footer .footer-bottom p,
 html.mobile-font-xl footer.site-footer .footer-bottom p {
-    font-size: calc(15px * var(--m-scale));
+    font-size: calc(14.5px * var(--m-scale));
 }
 
 html.mobile-font-lg footer.site-footer .footer-btn-primary,
